@@ -5,7 +5,8 @@
   "private": true,
   "scripts": {
     "server": "bun run server.ts",
-    "inspector": "bunx @modelcontextprotocol/inspector bun run server.ts"
+    "inspector": "bunx @modelcontextprotocol/inspector bun run server.ts",
+    "test": "bun test"
   },
   "devDependencies": {
     "@types/bun": "latest"
