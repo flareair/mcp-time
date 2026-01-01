@@ -33,35 +33,13 @@ async function runTestClient() {
     console.log("Available tools:", JSON.stringify(toolsList.tools, null, 2));
     console.log();
 
-    // Test 1: Call get_local_time without timezone
-    console.log("🧪 Test 1: Calling get_local_time (no timezone)...");
-    const result1 = await client.callTool({
-      name: "get_local_time",
+    // Test: Call get_host_time
+    console.log("🧪 Test: Calling get_host_time...");
+    const result = await client.callTool({
+      name: "get_host_time",
       arguments: {},
     });
-    console.log("Result:", JSON.stringify(result1, null, 2));
-    console.log();
-
-    // Test 2: Call get_local_time with timezone
-    console.log("🧪 Test 2: Calling get_local_time (timezone: America/New_York)...");
-    const result2 = await client.callTool({
-      name: "get_local_time",
-      arguments: {
-        timezone: "America/New_York",
-      },
-    });
-    console.log("Result:", JSON.stringify(result2, null, 2));
-    console.log();
-
-    // Test 3: Call get_local_time with another timezone
-    console.log("🧪 Test 3: Calling get_local_time (timezone: Europe/London)...");
-    const result3 = await client.callTool({
-      name: "get_local_time",
-      arguments: {
-        timezone: "Europe/London",
-      },
-    });
-    console.log("Result:", JSON.stringify(result3, null, 2));
+    console.log("Result:", JSON.stringify(result, null, 2));
     console.log();
 
     console.log("✨ All tests completed successfully!");

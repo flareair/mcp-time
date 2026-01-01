@@ -1,5 +1,5 @@
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import * as z from "zod";
 
 const mcpServer = new McpServer({
@@ -7,10 +7,10 @@ const mcpServer = new McpServer({
   version: "1.0.0",
 });
 
-// Define the get_local_time tool
+// Define the get_host_time tool
 mcpServer.tool(
-  "get_local_time",
-  "Get the current local date and time from the host machine in ISO format, Unix timestamp, and timezone",
+  "get_host_time",
+  "Get the current date and time from the host machine (ISO format, Unix timestamp, and timezone)",
   {},
   async () => {
     const now = new Date();
@@ -22,11 +22,15 @@ mcpServer.tool(
       content: [
         {
           type: "text",
-          text: JSON.stringify({
-            iso: isoTime,
-            timestamp: timestamp,
-            timezone: timezone,
-          }, null, 2),
+          text: JSON.stringify(
+            {
+              iso: isoTime,
+              timestamp: timestamp,
+              timezone: timezone,
+            },
+            null,
+            2
+          ),
         },
       ],
     };
